@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Param Computers Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .material-symbols-outlined {
+                font-family: 'Material Symbols Outlined';
+                font-weight: normal;
+                font-style: normal;
+                font-size: 24px;
+                line-height: 1;
+                letter-spacing: normal;
+                text-transform: none;
+                display: inline-block;
+                white-space: nowrap;
+                word-wrap: normal;
+                direction: ltr;
+                -webkit-font-feature-settings: 'liga';
+                -webkit-font-smoothing: antialiased;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2d3133",
+                    "secondary": "#545f73",
+                    "on-surface-variant": "#464555",
+                    "tertiary-container": "#a44100",
+                    "surface": "#f7f9fb",
+                    "tertiary-fixed": "#ffdbcc",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-variant": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#d5e0f8",
+                    "surface-bright": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#351000",
+                    "inverse-on-surface": "#eff1f3",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-tint": "#4d44e3",
+                    "on-tertiary-container": "#ffd2be",
+                    "surface-container": "#eceef0",
+                    "surface-container-high": "#e6e8ea",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#586377",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "tertiary": "#7e3000",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-background": "#191c1e",
+                    "primary": "#3525cd",
+                    "surface-dim": "#d8dadc",
+                    "on-primary-fixed": "#0f0069",
+                    "inverse-primary": "#c3c0ff",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "on-secondary-fixed": "#111c2d",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "primary-fixed": "#e2dfff",
+                    "outline": "#777587"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "32px",
+                    "grid-gutter": "24px",
+                    "stack-gap": "16px",
+                    "sidebar-width": "260px",
+                    "table-cell-padding": "12px 16px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "title-sm": ["Inter", "sans-serif"],
+                    "display-lg": ["Inter", "sans-serif"],
+                    "headline-md": ["Inter", "sans-serif"],
+                    "body-sm": ["Inter", "sans-serif"],
+                    "data-mono": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                    "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                    "display-lg": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                    "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "data-mono": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component Guide) -->
+<aside class="w-[260px] h-screen fixed left-0 top-0 bg-inverse-surface border-r border-outline-variant flex flex-col py-6 px-4 gap-1 z-20">
+<!-- Header / Brand -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="Param Computers Logo" class="w-8 h-8 rounded bg-surface-container-lowest object-contain p-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmwvWRghxclYsyR_iKeWKy5TyyBe5rqdS2u6IJOaKag5oWmr5Vf4WwGwXaOV16t3_D-Qu7JeaSaWh8dmdPvsyC8GFhYv8yG4LXwLtyOt4scD6mFfDncpYNjj0e-ZXsj36RcfoxfofLmalDvUxJnj8dcynWvdFRoxrkHc8A3sgFXhd7iVL_lxBpJWjxCmFdBn1innXDHzQjCrCZ0pA4ZKIaCYLVQYIg4yUc38grD2e_H6GHgfIHAoPYVQ"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-surface-container-lowest m-0 leading-tight">EduTrain Admin</h2>
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-wider block mt-0.5">Management Portal</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto pr-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-3 px-3 py-2 bg-secondary text-on-primary font-bold border-l-4 border-primary rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- New Admission (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="font-body-md text-body-md">New Admission</span>
+</a>
+<!-- Students (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body-md text-body-md">Students</span>
+</a>
+<!-- Courses (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-md text-body-md">Courses</span>
+</a>
+<!-- Batches (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body-md text-body-md">Batches</span>
+</a>
+<!-- Payments (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Payments</span>
+</a>
+<!-- Reports (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+</nav>
+<!-- Footer / Profile -->
+<div class="mt-auto pt-4 border-t border-secondary">
+<a class="flex items-center gap-3 px-3 py-2 text-secondary-fixed-dim border-l-4 border-transparent hover:text-surface-container-lowest hover:bg-secondary-container/10 rounded-r cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-body-md text-body-md">Admin Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- TopAppBar (Shared Component Guide) -->
+<header class="w-full sticky top-0 bg-surface border-b border-surface-variant flex justify-between items-center h-16 px-8 z-10 transition-all duration-200">
+<!-- Left: Context Title -->
+<h1 class="font-headline-md text-headline-md text-on-surface m-0">Dashboard</h1>
+<!-- Right: Context Info & Actions -->
+<div class="flex items-center gap-6">
+<span class="font-body-md text-body-md text-on-surface-variant hidden md:block">Monday, 24 May 2024</span>
+<div class="flex items-center gap-4 border-l border-outline-variant pl-6">
+<button aria-label="Notifications" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Settings" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas Container -->
+<div class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-6">
+<!-- Stat Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card: Total Students -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] transition-all hover:border-primary-fixed">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase m-0 tracking-wider">Total Students</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">school</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mt-1">1,284</div>
+<div class="mt-2 flex items-center gap-1 font-body-sm text-body-sm text-secondary">
+<span class="text-primary font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">trending_up</span> +5.2%</span>
+<span>from last month</span>
+</div>
+</div>
+<!-- Stat Card: Active Batches -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] transition-all hover:border-primary-fixed">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase m-0 tracking-wider">Active Batches</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">groups</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mt-1">42</div>
+<div class="mt-2 flex items-center gap-1 font-body-sm text-body-sm text-secondary">
+<span>Across 12 courses</span>
+</div>
+</div>
+<!-- Stat Card: Pending Payments -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] transition-all hover:border-tertiary">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-tertiary uppercase m-0 tracking-wider">Pending Payments</h3>
+<span class="material-symbols-outlined text-tertiary text-[20px]">warning</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mt-1">18</div>
+<div class="mt-2 flex items-center gap-1 font-body-sm text-body-sm text-secondary">
+<span class="text-error font-medium">Action required</span>
+</div>
+</div>
+<!-- Stat Card: Revenue This Month -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] transition-all hover:border-primary-fixed">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase m-0 tracking-wider">Revenue This Month</h3>
+<span class="material-symbols-outlined text-outline text-[20px]">account_balance_wallet</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface mt-1">₹ 4,50,000</div>
+<div class="mt-2 flex items-center gap-1 font-body-sm text-body-sm text-secondary">
+<span class="text-primary font-medium flex items-center"><span class="material-symbols-outlined text-[14px]">trending_up</span> +12%</span>
+<span>vs. target</span>
+</div>
+</div>
+</div>
+<!-- Secondary Grid: Charts & Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Admissions per Course (Bar Chart Card) -->
+<div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] flex flex-col h-full">
+<h3 class="font-title-sm text-title-sm text-on-surface mb-6 font-medium">Admissions per Course</h3>
+<div class="flex flex-col gap-5 mt-auto">
+<!-- Bar 1 -->
+<div class="flex items-center gap-3">
+<div class="w-[84px] font-body-sm text-body-sm text-on-surface-variant truncate" title="Web Dev">Web Dev</div>
+<div class="flex-1 bg-surface-container h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full rounded-full transition-all duration-500" style="width: 85%"></div>
+</div>
+<div class="w-8 text-right font-data-mono text-data-mono text-on-surface">320</div>
+</div>
+<!-- Bar 2 -->
+<div class="flex items-center gap-3">
+<div class="w-[84px] font-body-sm text-body-sm text-on-surface-variant truncate" title="Python">Python</div>
+<div class="flex-1 bg-surface-container h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-primary-fixed-dim h-full rounded-full transition-all duration-500" style="width: 70%"></div>
+</div>
+<div class="w-8 text-right font-data-mono text-data-mono text-on-surface">265</div>
+</div>
+<!-- Bar 3 -->
+<div class="flex items-center gap-3">
+<div class="w-[84px] font-body-sm text-body-sm text-on-surface-variant truncate" title="Data Science">Data Science</div>
+<div class="flex-1 bg-surface-container h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-secondary-fixed-dim h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+</div>
+<div class="w-8 text-right font-data-mono text-data-mono text-on-surface">210</div>
+</div>
+<!-- Bar 4 -->
+<div class="flex items-center gap-3">
+<div class="w-[84px] font-body-sm text-body-sm text-on-surface-variant truncate" title="Java">Java</div>
+<div class="flex-1 bg-surface-container h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-outline-variant h-full rounded-full transition-all duration-500" style="width: 45%"></div>
+</div>
+<div class="w-8 text-right font-data-mono text-data-mono text-on-surface">150</div>
+</div>
+<!-- Bar 5 -->
+<div class="flex items-center gap-3">
+<div class="w-[84px] font-body-sm text-body-sm text-on-surface-variant truncate" title="C++">C++</div>
+<div class="flex-1 bg-surface-container h-2.5 rounded-full overflow-hidden flex">
+<div class="bg-surface-variant h-full rounded-full transition-all duration-500" style="width: 25%"></div>
+</div>
+<div class="w-8 text-right font-data-mono text-data-mono text-on-surface">85</div>
+</div>
+</div>
+</div>
+<!-- Recent Admissions (Data Table) -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0_4px_6px_-1px_rgb(0,0,0,0.05),0_2px_4px_-2px_rgb(0,0,0,0.05)] overflow-hidden flex flex-col h-full">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-title-sm text-title-sm text-on-surface font-medium m-0">Recent Admissions</h3>
+<button class="font-label-caps text-label-caps text-primary uppercase hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[600px]">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="p-[12px_16px] font-label-caps text-label-caps text-secondary uppercase font-semibold">Student</th>
+<th class="p-[12px_16px] font-label-caps text-label-caps text-secondary uppercase font-semibold">Course &amp; Batch</th>
+<th class="p-[12px_16px] font-label-caps text-label-caps text-secondary uppercase font-semibold">Status</th>
+<th class="p-[12px_16px] font-label-caps text-label-caps text-secondary uppercase font-semibold">Date</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<!-- Row 1 -->
+<tr class="border-b border-surface-variant hover:bg-surface-container/30 transition-colors">
+<td class="p-[12px_16px]">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small circular avatar photo of a professional young male student looking directly at the camera, highly detailed, well-lit, minimal solid background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCLKgldK-AI_vKH5w5UXw_vOXZS2AQIeLr2ad9405S_RkOGZ7apx_d8yKnzlr9CUuME1CnUC4FU1I-M4xqBziFX625SVEk-OR5FJ6DU0CjdvIC0mfV1eJgWnPTJtYoOQiG1zCxVx7jddeek1lCJJNU5LTKg8PSFyqCLCSGcSVWY4LV60G7wF4Q7-OxQ8TnLawvGyrvFlLhucdqSwHbYIhBME1PIZMiHE7zV46EBROj60QwNhMnCAsyZQ"/>
+<span class="font-body-md text-body-md text-primary font-medium cursor-pointer hover:underline">Rahul Sharma</span>
+</div>
+</td>
+<td class="p-[12px_16px] font-body-sm text-body-sm text-on-surface">
+<div class="font-medium text-on-surface">Web Development</div>
+<div class="text-secondary mt-0.5">WD-2024-B1</div>
+</td>
+<td class="p-[12px_16px]">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed-dim/30 text-on-primary-fixed font-label-caps text-label-caps tracking-wide border border-primary-fixed">Paid</span>
+</td>
+<td class="p-[12px_16px] font-data-mono text-data-mono text-secondary">20 May 2024</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-surface-variant hover:bg-surface-container/30 transition-colors">
+<td class="p-[12px_16px]">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small circular avatar photo of a professional young female student smiling subtly, highly detailed, soft studio lighting, minimal solid background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC254jkgMw9NxRiFZQHQGNaFlcwpUPMIxI-y8u4-xWxI6VFP5sFVlYoT4XeoNdIlaw2qGp4GrQ6aoVSYw8n2Rz3idYZ8CKHAgbv1iTGkN6Wy9i7dt-LayhdextAVk6j0y-ij2fFemb1JyWw-bpY7LMjKULtF-n5gfGV6oWhum78GxLmtomMYqzKtQcShCmAAikfowNHd8eiuFEVlxNxXkz1n3jZdiobvK9xS215cOSJkVP8e9OTDnJTtw"/>
+<span class="font-body-md text-body-md text-primary font-medium cursor-pointer hover:underline">Priya Patel</span>
+</div>
+</td>
+<td class="p-[12px_16px] font-body-sm text-body-sm text-on-surface">
+<div class="font-medium text-on-surface">Data Science</div>
+<div class="text-secondary mt-0.5">DS-2024-A3</div>
+</td>
+<td class="p-[12px_16px]">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed-dim/30 text-on-tertiary-fixed font-label-caps text-label-caps tracking-wide border border-tertiary-fixed">Partial</span>
+</td>
+<td class="p-[12px_16px] font-data-mono text-data-mono text-secondary">19 May 2024</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-surface-variant hover:bg-surface-container/30 transition-colors">
+<td class="p-[12px_16px]">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-surface-variant object-cover border border-outline-variant" data-alt="A small circular avatar photo of a young adult male with short hair, wearing glasses, highly detailed portrait, flat professional background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtywCn9l1o6spoWauF9pPkOnEGjpCs26MyOElMEgFAX8XoFGzugN8B-mUwR0meEY_fGylh3JzE2VL4bexFV374eLfFmWWAeqX98PA4uAXDwmd2EGEApZ_D2tZrT8t2hnojxmOAElfHuMRjAi_Z0-NJRsQ8dgn13TpzoZ615nvJBP_cAb-XaorYbjmx2PCkTckjoTgQU2AW99YUc_cEG09imsz1cdsrxqIBCQeayj454yVToEN86I1tFg"/>
+<span class="font-body-md text-body-md text-primary font-medium cursor-pointer hover:underline">Amit Kumar</span>
+</div>
+</td>
+<td class="p-[12px_16px] font-body-sm text-body-sm text-on-surface">
+<div class="font-medium text-on-surface">Python</div>
+<div class="text-secondary mt-0.5">PY-2024-C2</div>
+</td>
+<td class="p-[12px_16px]">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container/50 text-on-error-container font-label-caps text-label-caps tracking-wide border border-error-container">Overdue</span>
+</td>
+<td class="p-[12px_16px] font-data-mono text-data-mono text-secondary">18 May 2024</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="p-[12px_16px]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-title-sm text-title-sm text-secondary">
+                                                    S
+                                                </div>
+<span class="font-body-md text-body-md text-primary font-medium cursor-pointer hover:underline">Sneha Desai</span>
+</div>
+</td>
+<td class="p-[12px_16px] font-body-sm text-body-sm text-on-surface">
+<div class="font-medium text-on-surface">Java</div>
+<div class="text-secondary mt-0.5">JV-2024-B2</div>
+</td>
+<td class="p-[12px_16px]">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed-dim/30 text-on-primary-fixed font-label-caps text-label-caps tracking-wide border border-primary-fixed">Paid</span>
+</td>
+<td class="p-[12px_16px] font-data-mono text-data-mono text-secondary">17 May 2024</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

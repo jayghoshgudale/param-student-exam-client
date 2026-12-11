@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Typing Test — English</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ffb4ab",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "secondary": "#bec6e0",
+                      "on-primary-container": "#dad7ff",
+                      "surface-container-low": "#0b1c30",
+                      "surface-tint": "#c3c0ff",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-container-high": "#1b2b3f",
+                      "tertiary-container": "#5e6163",
+                      "inverse-surface": "#d3e4fe",
+                      "secondary-container": "#3f465c",
+                      "primary-container": "#4f46e5",
+                      "on-background": "#d3e4fe",
+                      "primary-fixed": "#e2dfff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "inverse-on-surface": "#213145",
+                      "on-surface": "#d3e4fe",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-secondary-fixed-variant": "#3f465c",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-surface-variant": "#c7c4d8",
+                      "on-primary-fixed": "#0f0069",
+                      "secondary-fixed-dim": "#bec6e0",
+                      "on-secondary": "#283044",
+                      "surface-container-highest": "#26364a",
+                      "on-secondary-container": "#adb4ce",
+                      "on-tertiary": "#2d3133",
+                      "background": "#031427",
+                      "surface-container-lowest": "#000f21",
+                      "surface-container": "#102034",
+                      "on-tertiary-container": "#dadcde",
+                      "surface": "#031427",
+                      "surface-bright": "#2a3a4f",
+                      "on-error-container": "#ffdad6",
+                      "inverse-primary": "#4d44e3",
+                      "primary": "#c3c0ff",
+                      "secondary-fixed": "#dae2fd",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-primary": "#1d00a5",
+                      "on-secondary-fixed": "#131b2e",
+                      "surface-variant": "#26364a",
+                      "error-container": "#93000a",
+                      "surface-dim": "#031427",
+                      "outline": "#918fa1",
+                      "outline-variant": "#464555",
+                      "tertiary": "#c4c7c9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "container-max-width": "1200px",
+                      "inline-padding": "40px",
+                      "stack-gap-lg": "48px",
+                      "stack-gap-md": "24px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "helper-text": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-code": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "helper-text": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-code": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden flex flex-col relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- Progress Indicator -->
+<div class="fixed top-0 left-0 w-full h-1 bg-surface-container-high z-[60]">
+<div class="h-full bg-primary" style="width: 15%;"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-inline-padding h-16 max-w-container-max-width mx-auto left-0 right-0 bg-background border-b border-outline-variant mt-1">
+<div class="flex items-center">
+<span class="text-headline-md font-headline-md text-primary tracking-tight">Typing Test — English</span>
+</div>
+<div class="flex items-center space-x-4">
+<!-- Timer -->
+<div class="flex items-center space-x-2 text-[#fbbf24] font-headline-md font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span>00:59</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex px-inline-padding pt-[72px] pb-[56px] h-full max-w-container-max-width mx-auto w-full">
+<div class="flex w-full h-full bg-surface-container rounded-xl border border-outline-variant shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+<!-- Left Panel (Input) -->
+<div class="w-1/2 h-full p-8 flex flex-col">
+<label class="sr-only" for="typing-input">Type the passage here</label>
+<textarea autofocus="" class="w-full h-full bg-transparent border-none resize-none text-[24px] font-label-code leading-relaxed text-on-surface focus:ring-0 placeholder-on-surface-variant/30 p-0" id="typing-input" placeholder="Start typing here..." spellcheck="false"></textarea>
+</div>
+<!-- Vertical Divider -->
+<div class="w-px h-full bg-outline-variant/50"></div>
+<!-- Right Panel (Reference) -->
+<div class="w-1/2 h-full p-8 overflow-y-auto bg-surface-dim/30">
+<div class="text-[24px] font-label-code leading-relaxed text-on-surface whitespace-pre-wrap">The quick brown fox jumps over the lazy dog. The five boxing wizards jump quickly. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump!
+
+Sphinx of black quartz, judge my vow. Two driven jocks help fax my big quiz. Quick zephyrs blow, vexing daft Jim. Sex-charged fop blew my junk TV quiz. How quickly daft jumping zebras vex.</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-between items-center h-14 px-inline-padding max-w-container-max-width mx-auto right-0 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex items-center space-x-8 text-helper-text font-helper-text text-secondary">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm">speed</span>
+<span>WPM: 42</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm">my_location</span>
+<span>Accuracy: 95%</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-sm">timeline</span>
+<span>Progress: 15%</span>
+</div>
+</div>
+<button class="px-6 py-2 border border-outline-variant text-on-surface rounded-full text-helper-text font-helper-text hover:bg-surface-variant transition-colors flex items-center space-x-2">
+<span>Submit Exam</span>
+<span class="material-symbols-outlined text-sm">done_all</span>
+</button>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('typing-input');
+            if(input) {
+                input.focus();
+                
+                // Force focus back if lost (optional kiosk feature)
+                document.querySelector('main').addEventListener('click', () => {
+                    input.focus();
+                });
+            }
+        });
+    </script>
+</body></html>

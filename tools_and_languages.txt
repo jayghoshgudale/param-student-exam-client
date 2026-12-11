@@ -1,0 +1,59 @@
+================================================================================
+PARAM STUDENT EXAM CLIENT - TOOLS & LANGUAGES SUMMARY
+================================================================================
+
+--------------------------------------------------------------------------------
+LANGUAGES USED
+--------------------------------------------------------------------------------
+1. TypeScript:
+   Used for writing type-safe kiosk application logic, component props, and student submission data models.
+
+2. JavaScript:
+   Used for Electron main process initialization, configuration scripts, and PostCSS build rules.
+
+3. HTML5:
+   Used for defining the structure of the student login screen, typing test layout, and Monaco editor panels.
+
+4. CSS3 / Vanilla CSS:
+   Used for custom font faces (JetBrains Mono & Inter), dark mode theme styling, and character-level passage highlighting.
+
+5. JSON:
+   Used for managing package dependencies, compiler configurations, and realtime API message payloads.
+
+6. Markdown:
+   Used for documenting student client design guidelines, layout specifications, and architecture decisions.
+
+
+--------------------------------------------------------------------------------
+TOOLS, FRAMEWORKS & LIBRARIES USED
+--------------------------------------------------------------------------------
+1. Electron:
+   Used for running the student examination client in a locked-down, fullscreen desktop kiosk mode.
+
+2. React:
+   Used for building modular, interactive UI components for student authentication, typing tests, and coding exams.
+
+3. Vite:
+   Used as the build tool and dev server for rapid frontend bundling and optimized distribution builds.
+
+4. Monaco Editor (@monaco-editor/react):
+   Used for providing a full VS Code-style code editor with syntax highlighting and autosave for programming exams.
+
+5. Supabase JS Client:
+   Used for validating 6-digit session PINs, retrieving active exam passages, and auto-saving live exam progress.
+
+6. Tailwind CSS:
+   Used for utility-first styling adhering strictly to the shared institute design tokens.
+
+7. Judge0 API (via Supabase Edge Function):
+   Used for executing and grading student code submissions against automated test cases in a secure sandbox.
+
+8. electron-builder:
+   Used for packaging the student exam client into a standalone Windows desktop executable installer (.exe).
+
+9. PostCSS & Autoprefixer:
+   Used for processing CSS rules and guaranteeing consistent styling across Electron runtime environments.
+
+10. Material Symbols Icons:
+    Used for rendering clean, modern status badges, countdown timers, and result indicators.
+================================================================================

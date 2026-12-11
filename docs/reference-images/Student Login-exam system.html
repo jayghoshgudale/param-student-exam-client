@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exam System Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-surface": "#d3e4fe",
+                        "surface-bright": "#2a3a4f",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "background": "#031427",
+                        "on-primary-container": "#dad7ff",
+                        "surface": "#031427",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-lowest": "#000f21",
+                        "on-secondary-container": "#adb4ce",
+                        "tertiary-fixed": "#e0e3e5",
+                        "outline-variant": "#464555",
+                        "on-error": "#690005",
+                        "outline": "#918fa1",
+                        "surface-tint": "#c3c0ff",
+                        "on-surface": "#d3e4fe",
+                        "surface-variant": "#26364a",
+                        "on-primary": "#1d00a5",
+                        "on-tertiary-fixed": "#191c1e",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#e2dfff",
+                        "inverse-primary": "#4d44e3",
+                        "inverse-on-surface": "#213145",
+                        "on-secondary": "#283044",
+                        "primary": "#c3c0ff",
+                        "on-tertiary-container": "#dadcde",
+                        "surface-container-high": "#1b2b3f",
+                        "primary-container": "#4f46e5",
+                        "tertiary-container": "#5e6163",
+                        "tertiary": "#c4c7c9",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-tertiary": "#2d3133",
+                        "surface-container": "#102034",
+                        "on-background": "#d3e4fe",
+                        "surface-container-low": "#0b1c30",
+                        "surface-container-highest": "#26364a",
+                        "secondary-fixed": "#dae2fd",
+                        "secondary-container": "#3f465c",
+                        "surface-dim": "#031427",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-secondary-fixed": "#131b2e",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-surface-variant": "#c7c4d8",
+                        "secondary": "#bec6e0",
+                        "primary-fixed-dim": "#c3c0ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "container-max-width": "800px",
+                        "stack-gap-lg": "48px",
+                        "stack-gap-md": "24px",
+                        "inline-padding": "40px"
+                    },
+                    fontFamily: {
+                        "helper-text": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-code": ["JetBrains Mono"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "helper-text": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-lg": ["20px", { lineHeight: "30px", fontWeight: "400" }],
+                        "label-code": ["32px", { lineHeight: "40px", letterSpacing: "0.1em", fontWeight: "500" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            /* Muted dark indigo gradient background for depth */
+            background: radial-gradient(circle at center, #0b1c30 0%, #031427 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 64px; /* Minimum safe area */
+        }
+        
+        /* Tonal Elevation Level 1 */
+        .surface-card {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        /* PIN Input Styles */
+        .pin-input {
+            width: 64px;
+            height: 64px;
+            text-align: center;
+            border: 2px solid theme('colors.outline-variant');
+            background-color: theme('colors.surface-container-low');
+            color: theme('colors.on-surface');
+            border-radius: theme('borderRadius.lg');
+            transition: all 0.2s ease;
+        }
+        .pin-input:focus {
+            outline: none;
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 15px rgba(195, 192, 255, 0.2); /* Subtle glow */
+        }
+
+        /* Standard Input Styles */
+        .std-input {
+            height: 56px;
+            border: 1px solid theme('colors.outline-variant');
+            background-color: theme('colors.surface-container-low');
+            color: theme('colors.on-surface');
+            border-radius: theme('borderRadius.DEFAULT');
+            padding: 0 16px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .std-input:focus {
+            outline: none;
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 10px rgba(195, 192, 255, 0.1);
+        }
+
+        /* Hero Button */
+        .btn-hero {
+            height: 64px;
+            background-color: theme('colors.primary-container');
+            color: theme('colors.on-primary-container');
+            border-radius: theme('borderRadius.lg');
+            transition: all 0.15s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-hero:hover {
+            background-color: #5b52f5; /* Slightly brighter */
+        }
+        .btn-hero:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="antialiased text-on-surface">
+<main class="w-full max-w-[container-max-width] flex flex-col items-center">
+<!-- Surface Card -->
+<div class="surface-card bg-surface-container w-full max-w-2xl rounded-2xl p-[60px] flex flex-col items-center relative overflow-hidden">
+<!-- Logo Section -->
+<div class="mb-stack-gap-md flex flex-col items-center">
+<img alt="Exam System Logo" class="w-24 h-24 object-contain mb-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4cmpFHhvblb9jOKEotwA1GACio4ERdRJGs-20uScwiLCROWmTQeBtqh78g1VX3h-HdOAagTKbjbvG7qaZJALfbBNV58wT1F44iDPvbKF2I4ORqIhBvNv_S9CSf5AoX7QMI6t3O0cN4QV_GCbZYqCAJQVaTfnhZCem527VvIxPnUcW7lyhIxu3HdHvATVKL8UHKDM7AGUxMvYfJtauAVrh09q9wHcj3jj6wng0-QPP88WDWIL5cCyTdg"/>
+<h1 class="font-headline-lg text-headline-lg text-on-surface text-center">
+                    Enter Exam Session
+                </h1>
+</div>
+<form class="w-full flex flex-col gap-stack-gap-md mt-4" onsubmit="event.preventDefault(); showError();">
+<!-- Session Code -->
+<div class="flex flex-col items-center w-full">
+<label class="font-helper-text text-helper-text text-on-surface-variant mb-4 self-start pl-2">Session Code</label>
+<div class="flex gap-4 justify-center w-full" id="pin-container">
+<input autofocus="" class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+<input class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+<input class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+<input class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+<input class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+<input class="pin-input font-label-code text-label-code" maxlength="1" type="text"/>
+</div>
+</div>
+<!-- Admission Number -->
+<div class="flex flex-col w-full mt-4">
+<label class="font-helper-text text-helper-text text-on-surface-variant mb-2 pl-2" for="admission-number">Admission Number</label>
+<input class="std-input font-body-lg text-body-lg" id="admission-number" placeholder="e.g. STU-2023-091" type="text"/>
+</div>
+<!-- Actions -->
+<div class="w-full mt-stack-gap-md">
+<button class="btn-hero font-headline-md text-headline-md" type="submit">
+                        Join Exam
+                    </button>
+<div class="mt-6 text-center h-12 flex flex-col items-center justify-start">
+<p class="font-helper-text text-helper-text text-on-surface-variant">
+                            Ask your instructor for the session code
+                        </p>
+<!-- Error Placeholder -->
+<p class="font-helper-text text-helper-text text-error mt-2 opacity-0 transition-opacity duration-300 flex items-center gap-2" id="error-message">
+<span class="material-symbols-outlined text-[18px]">error</span>
+                            Invalid session code or admission number.
+                        </p>
+</div>
+</div>
+</form>
+</div>
+</main>
+<script>
+        // PIN input auto-advance logic
+        const pinInputs = document.querySelectorAll('.pin-input');
+        
+        pinInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1) {
+                    if (index < pinInputs.length - 1) {
+                        pinInputs[index + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value.length === 0) {
+                    if (index > 0) {
+                        pinInputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+
+        // Simple error simulation
+        function showError() {
+            const errorMsg = document.getElementById('error-message');
+            errorMsg.classList.remove('opacity-0');
+            setTimeout(() => {
+                errorMsg.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body></html>
